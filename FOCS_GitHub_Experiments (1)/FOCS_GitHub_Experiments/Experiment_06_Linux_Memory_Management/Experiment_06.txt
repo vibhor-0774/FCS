@@ -1,0 +1,42 @@
+Experiment 6: Linux Memory Management
+
+Aim:
+Study system memory usage with free and vmstat, and understand how programs obtain memory through malloc and the program break.
+
+Theory:
+Linux uses virtual memory. Each process has its own virtual address space. Physical pages are allocated on demand. Small allocations commonly use the heap via brk/sbrk; large allocations often use mmap.
+
+Commands:
+free -h
+vmstat 1 5
+
+Compile and run:
+gcc -Wall sbrk_demo.c -o sbrk_demo
+./sbrk_demo
+
+Result:
+Memory statistics were observed using free and vmstat. The effect of changing the program break with sbrk was demonstrated.
+
+
+
+--- commands.sh ---
+#!/bin/bash
+free -h
+vmstat 1 5
+
+
+
+--- sbrk_demo.c ---
+#include <stdio.h>
+#include <unistd.h>
+
+int main(void) {
+    void *brk1 = sbrk(0);
+    printf("Current program break: %p\\n", brk1);
+
+    sbrk(128 * 1024);  /* grow heap by 128 KB */
+
+    void *brk2 = sbrk(0);
+    printf("New program break: %p\\n", brk2);
+    return 0;
+}

@@ -1,0 +1,44 @@
+Experiment 9: GitHub – Creating and Synchronising Remote Repositories
+
+Aim:
+Create a GitHub repository, link a local repository to it, push commits, clone it elsewhere and synchronise changes with pull.
+
+Steps:
+1. Create an empty repository on github.com (do not initialise it with README if following this workflow).
+2. In the local project:
+git remote add origin https://github.com/USERNAME/REPO.git
+git branch -M main
+git push -u origin main
+3. Clone on another machine or folder:
+git clone https://github.com/USERNAME/REPO.git
+cd REPO
+4. On the original machine:
+git pull origin main
+
+Useful commands:
+git remote -v
+git push -u origin main
+git clone <url>
+git pull
+git fetch
+
+Replace USERNAME and REPO with your own GitHub username and repository name.
+
+Result:
+Local and remote repositories were linked, code was pushed and cloned, and changes were synchronised.
+
+
+
+--- commands.sh ---
+#!/bin/bash
+# Replace the URL with your own GitHub repository URL.
+git remote add origin https://github.com/USERNAME/REPO.git
+git branch -M main
+git push -u origin main
+
+# Clone on another machine/folder:
+git clone https://github.com/USERNAME/REPO.git
+cd REPO
+
+# Synchronise changes:
+git pull origin main

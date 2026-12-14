@@ -1,0 +1,56 @@
+Experiment 7: Version Control with Git – Basic Operations
+
+Aim:
+Learn the fundamental Git workflow: initialise a repository, stage files, commit changes and view history.
+
+Installation:
+sudo apt update
+sudo apt install git -y
+git --version
+
+One-time configuration:
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+git config --global init.defaultBranch main
+
+Basic workflow:
+mkdir ~/git_demo && cd ~/git_demo
+git init
+echo "# Git Lab" > README.md
+echo "console.log('hello');" > app.js
+git status
+git add .
+git commit -m "Initial commit: add README and app.js"
+git log --oneline
+
+Other commands:
+git add <file>, git diff, git log, git status.
+
+Result:
+A local Git repository was created, files were staged and committed, and commit history was examined.
+
+
+
+--- README.md ---
+# Git Lab
+
+Basic Git experiment files.
+
+
+
+--- app.js ---
+console.log('hello');
+
+
+
+--- commands.sh ---
+#!/bin/bash
+mkdir -p ~/git_demo
+cd ~/git_demo
+git init
+echo "# Git Lab" > README.md
+echo "console.log('hello');" > app.js
+git status
+git add .
+git commit -m "Initial commit: add README and app.js"
+git log --oneline

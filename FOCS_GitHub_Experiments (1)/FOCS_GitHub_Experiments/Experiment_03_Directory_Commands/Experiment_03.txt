@@ -1,0 +1,37 @@
+Experiment 3: Directory-oriented Commands – cd, pwd, mkdir, rmdir
+
+Aim:
+Practise creating, navigating and removing directories using core directory commands.
+
+Commands:
+pwd                 # show current directory
+pwd -P              # show physical path
+cd ~                # home directory
+cd ..               # parent directory
+cd -                # previous directory
+cd /                # root directory
+mkdir mydir
+mkdir -p project/src/utils
+mkdir -m 755 secure_dir
+rmdir emptydir
+rmdir -p grandparent/parent/child
+
+Note:
+rmdir only removes empty directories. For non-empty directories, use rm -r carefully.
+
+Result:
+Directory creation, navigation and safe removal were performed using pwd, cd, mkdir and rmdir.
+
+
+
+--- commands.sh ---
+#!/bin/bash
+pwd
+mkdir -p project/src/utils
+mkdir -m 755 secure_dir
+ls -ld project secure_dir
+cd project/src/utils
+pwd
+cd -
+rmdir -p project/src/utils
+rmdir secure_dir

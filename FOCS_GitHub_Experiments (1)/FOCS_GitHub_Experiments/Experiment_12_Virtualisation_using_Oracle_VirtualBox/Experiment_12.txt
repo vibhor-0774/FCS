@@ -1,0 +1,47 @@
+Experiment 12: Understanding Virtualisation using Oracle VirtualBox
+
+Aim:
+Understand virtualisation by creating and using a virtual machine with Ubuntu Linux inside Oracle VirtualBox.
+
+Theory:
+Virtualisation allows one physical computer to run multiple virtual computers. Each VM has its own operating system, virtual CPU, RAM and disk. Oracle VirtualBox is a Type-2 hypervisor.
+
+Requirements:
+- Computer with at least 4 GB RAM (8 GB preferred)
+- Oracle VirtualBox installed
+- Ubuntu ISO file
+
+Procedure:
+1. Install VirtualBox.
+2. Click New; name the VM Ubuntu-Lab; choose Linux and Ubuntu (64-bit).
+3. Allocate 2048 MB RAM or more.
+4. Create a dynamically allocated VDI of about 20 GB.
+5. Attach the Ubuntu ISO and start the VM.
+6. Complete Ubuntu installation.
+7. Open Terminal and practise the commands below.
+
+Result:
+A virtual machine running Ubuntu was created and used inside Oracle VirtualBox.
+
+
+
+--- commands.sh ---
+#!/bin/bash
+pwd
+ls
+mkdir lab
+cd lab
+echo "Virtualisation Lab" > test.txt
+cat test.txt
+uname -a
+free -h
+
+
+--- observation.txt ---
+Virtualisation software: Oracle VirtualBox
+VM name: Ubuntu-Lab
+Guest OS: Ubuntu Linux
+RAM allocated: 2 GB (or as configured)
+Virtual disk size: 20 GB
+Directory created: lab
+File created: test.txt

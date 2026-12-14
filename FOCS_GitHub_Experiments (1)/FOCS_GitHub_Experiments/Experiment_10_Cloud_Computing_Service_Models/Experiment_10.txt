@@ -1,0 +1,26 @@
+Experiment 10: Cloud Computing Service Models – IaaS, PaaS and SaaS
+
+Aim:
+Understand the three main cloud service models and perform a simple practical activity for each.
+
+Theory:
+IaaS (Infrastructure as a Service): provides virtual machines, storage and networking. Example: Google Compute Engine, Amazon EC2. The user manages the OS and above.
+PaaS (Platform as a Service): provides a ready platform to develop and deploy applications. Example: Google App Engine, Heroku.
+SaaS (Software as a Service): complete applications delivered over the internet. Example: Gmail, Google Docs, Microsoft 365.
+
+Simple practical:
+IaaS: Create a small VM on Google Cloud Compute Engine, connect using SSH and run Linux commands.
+PaaS: Explore Google App Engine documentation or console.
+SaaS: Create a short document in Google Docs and share it.
+
+Result:
+The three cloud service models were studied and practical examples were explored.
+
+Snapshot: The supplied practical PDF does not contain a separate screenshot for this experiment.
+
+
+--- service_models.txt ---
+Model | What you get | Example
+IaaS | Virtual machines, storage, network | Google Compute Engine
+PaaS | Platform to build and run apps | Google App Engine
+SaaS | Ready-to-use software | Google Docs / Gmail

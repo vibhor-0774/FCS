@@ -1,0 +1,39 @@
+Experiment 13: System Performance Monitoring
+
+Aim:
+Monitor CPU, memory, disk activity and running processes using top, htop, vmstat, iostat and free.
+
+Theory:
+top and htop show processes and resource usage interactively. vmstat reports virtual memory and CPU statistics. iostat focuses on CPU and disk I/O. free shows memory and swap usage.
+
+Procedure:
+1. Open a terminal.
+2. Run top and press q to quit.
+3. Install and run htop:
+sudo apt update
+sudo apt install htop
+htop
+4. Run vmstat:
+vmstat 2 5
+5. Install and run iostat:
+sudo apt install sysstat
+iostat 2 3
+6. Check memory:
+free -h
+
+Result:
+System performance was monitored using top, htop, vmstat, iostat and free.
+
+
+
+--- commands.sh ---
+#!/bin/bash
+top
+# Press q to quit top.
+sudo apt update
+sudo apt install htop -y
+htop
+vmstat 2 5
+sudo apt install sysstat -y
+iostat 2 3
+free -h

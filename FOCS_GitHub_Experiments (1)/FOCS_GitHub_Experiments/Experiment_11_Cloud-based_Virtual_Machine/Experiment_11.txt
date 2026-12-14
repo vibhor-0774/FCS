@@ -1,0 +1,41 @@
+Experiment 11: Creating and Configuring a Cloud-based Virtual Machine
+
+Aim:
+Create an Ubuntu virtual machine on Google Cloud Compute Engine and perform basic Linux operations on it.
+
+Procedure:
+1. Open Google Cloud Console and sign in.
+2. Go to Compute Engine → VM instances → Create Instance.
+3. Set a VM name, choose Ubuntu as the boot disk, select a suitable machine type and click Create.
+4. Once running, click SSH.
+5. Run the commands below and observe the output.
+
+Commands:
+pwd
+ls
+mkdir cloudlab
+cd cloudlab
+echo "Cloud Computing Lab" > test.txt
+cat test.txt
+whoami
+free -h
+df -h
+uname -a
+
+Result:
+An Ubuntu virtual machine was created on Google Cloud and basic Linux commands were executed inside it.
+
+
+
+--- commands.sh ---
+#!/bin/bash
+pwd
+ls
+mkdir cloudlab
+cd cloudlab
+echo "Cloud Computing Lab" > test.txt
+cat test.txt
+whoami
+free -h
+df -h
+uname -a

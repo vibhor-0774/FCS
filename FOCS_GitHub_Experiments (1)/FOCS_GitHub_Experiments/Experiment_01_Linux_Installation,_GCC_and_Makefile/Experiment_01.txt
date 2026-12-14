@@ -1,0 +1,95 @@
+Experiment 1: Installation, Configuration & Customisation of Linux + Introduction to GCC + Makefile
+
+Aim:
+Install and configure Ubuntu inside Oracle VirtualBox, understand GCC, compile and execute a simple C program, and automate multi-file compilation using a Makefile.
+
+Key points:
+- Linux is a free, open-source Unix-like operating system kernel.
+- GCC supports C, C++ and other languages.
+- Compilation stages: preprocessing, compilation, assembly and linking.
+- Ubuntu installation uses VirtualBox, an Ubuntu ISO, a virtual disk and Guest Additions.
+
+Commands:
+sudo apt update
+sudo apt install build-essential
+gcc --version
+gcc -Wall hello.c -o hello
+./hello
+make
+make clean
+
+Result:
+Ubuntu was installed inside VirtualBox. GCC was verified, a simple C program was compiled and executed, and a multi-file project was built using a Makefile.
+
+
+
+--- Makefile ---
+test: main.o add.o sub.o mul.o
+	gcc -o test main.o add.o sub.o mul.o
+
+main.o: main.c calc.h
+	gcc -c main.c
+
+add.o: add.c calc.h
+	gcc -c add.c
+
+sub.o: sub.c calc.h
+	gcc -c sub.c
+
+mul.o: mul.c calc.h
+	gcc -c mul.c
+
+clean:
+	rm -f *.o test
+
+
+
+--- add.c ---
+#include "calc.h"
+int add(int a, int b) { return a + b; }
+
+
+
+--- calc.h ---
+#ifndef CALC_H
+#define CALC_H
+
+int add(int a, int b);
+int sub(int a, int b);
+int mul(int a, int b);
+
+#endif
+
+
+
+--- hello.c ---
+#include <stdio.h>
+
+int main(void) {
+    printf("Hello World\\n");
+    return 0;
+}
+
+
+
+--- main.c ---
+#include <stdio.h>
+#include "calc.h"
+
+int main(void) {
+    printf("Add: %d | Sub: %d | Mul: %d\\n",
+           add(15, 5), sub(15, 5), mul(10, 5));
+    return 0;
+}
+
+
+
+--- mul.c ---
+#include "calc.h"
+int mul(int a, int b) { return a * b; }
+
+
+
+--- sub.c ---
+#include "calc.h"
+int sub(int a, int b) { return a - b; }

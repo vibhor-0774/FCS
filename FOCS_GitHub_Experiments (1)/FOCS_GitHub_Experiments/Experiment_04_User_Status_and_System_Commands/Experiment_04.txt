@@ -1,0 +1,53 @@
+Experiment 4: User Status and System Commands
+
+Aim:
+Learn commands that show user identity, system information, memory status, date/time and help documentation.
+
+User identity:
+whoami
+id
+who
+tty
+
+Privilege:
+su
+sudo apt update
+sudo -l
+
+System information:
+uname -a
+uptime
+free -h
+hostname
+date
+cal
+
+Help and history:
+man ls
+whatis cp
+help cd
+history
+
+Terminal control:
+clear
+sudo reboot
+
+Result:
+User and system status commands were executed and their output observed.
+
+
+
+--- commands.sh ---
+#!/bin/bash
+whoami
+id
+who
+tty
+uname -a
+uptime
+free -h
+hostname
+date
+cal
+whatis cp
+history
